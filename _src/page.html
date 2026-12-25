@@ -27,6 +27,7 @@
 <link rel="icon" href="{{root}}favicon.ico" sizes="48x48">
 <link rel="icon" href="{{root}}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{root}}apple-touch-icon.png">
+<link rel="preload" as="image" href="{{root}}assets/images/avocat-hass-coupe-520.webp" imagesrcset="{{root}}assets/images/avocat-hass-coupe-520.webp 520w, {{root}}assets/images/avocat-hass-coupe-860.webp 860w" imagesizes="(max-width:760px) min(66vw,290px), 430px" fetchpriority="high">
 <link rel="preload" href="{{root}}assets/fonts/sansita-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{root}}assets/fonts/figtree-400-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -84,59 +85,64 @@ nav a:hover{border-color:var(--leaf)}
 .hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;padding:clamp(20px,4vw,56px) max(5vw,18px) 0;max-width:calc(1240px + 10vw);min-height:min(760px,calc(100vh - 74px))}
 .hero .say{padding-top:clamp(8px,4vw,56px)}
 .hero .lead{margin:20px 0 28px}
-.hero .fruit{align-self:start;justify-self:center;width:min(100%,430px);transform-origin:52% 0;animation:sway 7s ease-in-out infinite}
-.fruit svg{overflow:visible;width:100%}
+.hero .fruit{position:relative;align-self:start;justify-self:center;width:min(100%,430px);transform-origin:52% 0;animation:sway 7s ease-in-out infinite}
+.fruit>img{width:100%}
 @keyframes sway{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
-#pit{cursor:pointer}
-#pit .p{transition:transform .25s;transform-origin:200px 398px}
-#pit:hover .p{transform:scale(1.05)}
+#pit{position:absolute;left:23.4%;top:61.73%;width:44.81%;aspect-ratio:1;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
+#pit::before{content:"";position:absolute;inset:-5%;border-radius:50%;background:radial-gradient(circle at 51.5% 52.5%,#6b4a1499 62%,#8a6a2400 70%);transition:opacity .25s}
+#pit.out::before{opacity:0}
+#pit .p{display:block;position:relative;width:100%;transition:transform .25s}
+#pit:hover .p{transform:scale(1.04)}
 #pit.out .p{animation:drop .75s cubic-bezier(.5,0,.9,.6) both}
 @keyframes drop{0%{transform:none}20%{transform:translateY(-16px) scale(1.06)}100%{transform:translateY(700px) rotate(200deg) scale(.45)}}
 #pit.back .p{animation:back .5s cubic-bezier(.3,1.6,.6,1)}
 @keyframes back{from{transform:scale(0)}}
-#pit:focus-visible{outline:none}#pit:focus-visible .ring{stroke:#d8571c}
-.land{position:absolute;inset:auto 0 0;height:44%;width:100%;z-index:-1}
-.land svg{width:100%;height:100%}
+#pit:focus-visible{border-radius:50%}
+.land{position:absolute;inset:auto 0 0;z-index:-1}
+.land img{width:100%;height:auto;min-height:330px;object-fit:cover;object-position:50% 100%}
 .grove{position:absolute;inset:auto 0 0;height:130px;pointer-events:none}
-.grove svg{position:absolute;bottom:26px;width:84px;transform-origin:50% 100%;animation:grow 1.1s .55s cubic-bezier(.3,1.5,.6,1) both;overflow:visible}
+.grove img{position:absolute;bottom:14px;transform-origin:50% 100%;animation:grow 1.1s .55s cubic-bezier(.3,1.5,.6,1) both}
 @keyframes grow{from{transform:scale(0)}}
 .tip{display:block;margin-top:18px;font-weight:600;color:var(--soft);min-height:1.6em}
 @media(max-width:760px){
  .hero .in{grid-template-columns:minmax(0,1fr);gap:8px;padding-bottom:120px;min-height:0}
- .hero .fruit{width:min(66vw,290px)}.land{height:40%}.hero .say{padding-top:12px}
+ .hero .fruit{width:min(66vw,290px)}.hero .say{padding-top:12px}
 }
 
 /* plants */
 .plants{background:var(--paper)}
 .stall{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin-top:40px}
 .tile{position:relative;grid-column:span 2;border-radius:26px;padding:20px;display:flex;flex-direction:column;background:var(--c);color:#17301a;overflow:hidden}
-.tile .pic{height:112px;margin:4px auto 16px;transition:transform .35s cubic-bezier(.3,1.6,.6,1)}
-.tile:hover .pic{transform:rotate(-7deg) scale(1.08)}
+.tile .pic{width:calc(100% + 40px);max-width:none;margin:-20px -20px 2px;transform-origin:50% 80%;transition:transform .35s cubic-bezier(.3,1.6,.6,1)}
+.tile:hover .pic{transform:scale(1.06)}
 .tile h3{font-size:21px;line-height:1.1}.tile h3 small{display:block;font:600 15px/1.3 Figtree,sans-serif;margin:0 0 4px}
 .tile button{position:absolute;inset:0;border:0;background:none;cursor:pointer;border-radius:26px}.tile button:focus-visible{outline-offset:-6px}
 .tile button::after{content:"+";position:absolute;right:14px;top:14px;width:32px;height:32px;border-radius:50%;background:#17301a;color:#fff;display:grid;place-items:center;font:700 21px/1 Figtree,sans-serif;transition:transform .25s}
 .tile button[aria-pressed=true]{box-shadow:inset 0 0 0 5px var(--pit)}
 .tile button[aria-pressed=true]::after{background:var(--pit);transform:rotate(45deg)}
-.tile.big{grid-column:span 2;padding:26px}.tile.big .pic{height:210px}
+.tile.big{grid-column:span 2;padding:26px}.tile.big .pic{width:calc(100% + 52px);margin:-26px -26px 0}
 .tile.big h3{font-size:32px}.tile.big p{margin:8px 0 0;font-size:16px;line-height:1.45}
 .tile.hass{grid-column:span 4;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;color:#fdf6d0;align-items:center;padding:0 26px 0 0}
 .tile.hass img{height:100%;width:100%;min-height:360px;object-fit:cover;border-radius:0 46% 46% 0/0 50% 50% 0}
 .tile.hass h3{font-size:clamp(44px,5vw,68px)}
 .tile.hass button::after{background:#fdf6d0;color:#17301a}
 @media(max-width:980px){.tile.big{grid-column:span 4}.tile.hass{grid-column:1/-1}}
-@media(max-width:640px){.tile{grid-column:span 4;padding:16px}.tile.big:not(.hass){grid-column:1/-1}.tile.hass{grid-column:1/-1;grid-template-columns:minmax(0,1fr);padding:0 24px 28px}.tile.hass img{min-height:0;height:250px;width:calc(100% + 48px);max-width:none;margin:0 -24px;border-radius:0 0 50% 50%/0 0 26% 26%}.tile .pic{height:92px}}
+@media(max-width:640px){.tile{grid-column:span 4;padding:16px}.tile .pic{width:calc(100% + 32px);margin:-16px -16px 2px}.tile.big:not(.hass){grid-column:1/-1}.tile.hass{grid-column:1/-1;grid-template-columns:minmax(0,1fr);padding:0 24px 28px}.tile.hass img{min-height:0;height:250px;width:calc(100% + 48px);max-width:none;margin:0 -24px;border-radius:0 0 50% 50%/0 0 26% 26%}.tile.big .pic{margin-bottom:-8px}}
 
 /* growth */
 .growth{background:var(--lime)}
 .growth .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
-#tree{width:100%;height:auto;border-radius:34px;background:light-dark(#dff0f0,#14302f)}
+#tree{position:relative;aspect-ratio:1000/930;border-radius:34px;overflow:hidden;background:#cfe9ee}
+#tree::before{content:"";position:absolute;inset:0;background:linear-gradient(#bfe3ee,#eef3d2 55%)}
+#tree img{position:absolute;inset:0;width:100%;height:100%}
+#tree .f{inset:3% auto auto 5%;width:90%;height:90%;opacity:0;transition:opacity .4s}#tree .on{opacity:1}
 .age{font:800 clamp(38px,5vw,60px)/1 var(--display);margin:30px 0 8px;display:block}
 .stage{min-height:5em;max-width:46ch}
 input[type=range]{appearance:none;width:100%;height:44px;background:none;margin:8px 0 0;cursor:grab}
 input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:var(--deep)}
 input[type=range]::-moz-range-track{height:10px;border-radius:9px;background:var(--deep)}
-input[type=range]::-webkit-slider-thumb{appearance:none;width:40px;height:40px;margin-top:-15px;border-radius:50%;border:0;background:radial-gradient(circle at 34% 30%,#c98a55 0 9%,#935324 32%,#6b3714)}
-input[type=range]::-moz-range-thumb{width:40px;height:40px;border-radius:50%;border:0;background:radial-gradient(circle at 34% 30%,#c98a55 0 9%,#935324 32%,#6b3714)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:46px;height:46px;margin-top:-18px;border-radius:50%;border:0;background:url({{root}}assets/images/noyau-avocat.webp) center/100%}
+input[type=range]::-moz-range-thumb{width:46px;height:46px;border-radius:50%;border:0;background:url({{root}}assets/images/noyau-avocat.webp) center/100%}
 .race{margin-top:26px;display:grid;gap:10px}
 .race div{border-radius:14px;padding:10px 16px;font-weight:700;color:#fdf6d0;background:var(--deep);white-space:nowrap}
 .race div:first-child{width:max(30%,190px)}
@@ -155,7 +161,7 @@ small{font-size:14px;line-height:1.45;display:block;margin-top:12px}
 .seg button{min-height:48px;padding:0 18px;border-radius:999px;border:3px solid var(--ink);background:none;font-weight:700;cursor:pointer}
 .seg [aria-pressed=true]{background:var(--ink);color:var(--butter)}
 .field{background:var(--pit);border-radius:34px;padding:18px;color:var(--cream)}
-#rows{width:100%;height:auto;border-radius:20px;background:#94552a}
+#rows{width:100%;height:auto;border-radius:20px;background:#7e441d url({{root}}assets/images/terre-rouge.webp) center/cover}
 .sum{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;padding:18px 10px 4px}
 .sum output{font:800 clamp(52px,7vw,84px)/1 var(--display);font-variant-numeric:tabular-nums}
 .list{padding:0 10px 18px}
@@ -185,7 +191,7 @@ dd{margin:8px 0 0;color:#e4ebc8}
 .vid div{position:relative;border-radius:26px;overflow:hidden;margin-bottom:12px;aspect-ratio:9/16}
 .vid:first-child div{aspect-ratio:16/9}
 .vid img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.vid:hover img{transform:scale(1.03)}
-.vid span{position:absolute;right:14px;bottom:14px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 34% 30%,#c98a55 0 6%,#935324 32%,#6b3714)}
+.vid span{position:absolute;right:14px;bottom:14px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:url({{root}}assets/images/noyau-avocat.webp) center/100%}
 .vid iframe{width:100%;height:100%;border:0;display:block}
 .vid svg{width:21px;margin-left:4px}
 @media(max-width:760px){.reel{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.vid:first-child{grid-column:1/-1}}
@@ -211,7 +217,8 @@ footer img{height:74px;width:auto}
 @media(max-width:860px){.ways{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:460px){.ways{grid-template-columns:minmax(0,1fr);gap:18px}footer{justify-content:center}}
 
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lt{display:none}:root:not([data-theme=light]) .dk{display:block}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .land img{filter:brightness(.5) saturate(.8) hue-rotate(12deg)}:root:not([data-theme=light]) #tree{filter:brightness(.75) saturate(.9)}:root:not([data-theme=light]) .lt{display:none}:root:not([data-theme=light]) .dk{display:block}}
+:root[data-theme=dark] .land img{filter:brightness(.5) saturate(.8) hue-rotate(12deg)}:root[data-theme=dark] #tree{filter:brightness(.75) saturate(.9)}
 :root[data-theme=dark] .lt{display:none}:root[data-theme=dark] .dk{display:block}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -221,11 +228,7 @@ footer img{height:74px;width:auto}
 <a class="skip" href="#plants" data-en="Skip to the plants">Aller aux plants</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
- <radialGradient id="gp" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#b87440"/><stop offset=".45" stop-color="#8a4c20"/><stop offset="1" stop-color="#5c2f12"/></radialGradient>
- <radialGradient id="gf" cx=".5" cy=".68" r=".62"><stop offset="0" stop-color="#fbf3b0"/><stop offset=".6" stop-color="#f0e98a"/><stop offset="1" stop-color="#c5d95f"/></radialGradient>
- <path id="pear" d="M200 74C150 74 138 128 130 188 121 252 52 292 46 388 40 486 112 548 200 548S360 486 354 388C348 292 279 252 270 188 262 128 250 74 200 74Z"/>
  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.7-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.100-.7.300-.9 1-.9 2.200-.1 3.500 1.600 2.500 3.300 3.700 5.400 4.500 1.500.5 2.200.3 2.900 0 .6-.3 1.200-.9 1.300-1.500.1-.3 0-.4-.7-.4Z"/></symbol>
- <symbol id="sapling" viewBox="0 0 84 100"><path d="M42 100C41 78 43 62 42 40" stroke="#6b3714" stroke-width="5" fill="none" stroke-linecap="round"/><g fill="#569f45"><path d="M42 62C22 62 10 50 8 38c18-2 32 8 34 24Z"/><path d="M42 52C46 34 60 26 78 28c-2 16-16 26-36 24Z" fill="#009347"/><path d="M42 42C28 34 26 16 36 2c14 10 16 26 6 40Z" fill="#8cc152"/></g></symbol>
 </defs></svg>
 
 <header><div class="in">
@@ -252,28 +255,11 @@ footer img{height:74px;width:auto}
    <span class="tip" id="tip" aria-live="polite"></span>
   </div>
   <div class="fruit">
-   <svg viewBox="0 0 400 560" role="group" aria-label="{{Avocat||Avocado}}">
-    <path d="M203 84C200 50 176 22 140 6" stroke="#7e441d" stroke-width="17" stroke-linecap="round" fill="none"/>
-    <path d="M205 58C222 10 272-8 338-4 326 44 276 70 205 58Z" fill="#009347"/><path d="M212 54C246 40 280 24 316 6" stroke="#f6e98f" stroke-width="4" fill="none" stroke-linecap="round"/>
-    <path d="M214 74c30-6 58 6 72 34-30 6-60-4-72-34Z" fill="#569f45"/>
-    <use href="#pear" fill="#24512a"/>
-    <use href="#pear" fill="#7db646" transform="translate(12 19) scale(.94)"/>
-    <use href="#pear" fill="url(#gf)" transform="translate(22 35) scale(.89)"/>
-    <path d="M150 150c-10 60-20 90-54 134" stroke="#fffbd6" stroke-width="13" stroke-linecap="round" fill="none" opacity=".8"/>
-    <circle cx="200" cy="400" r="86" fill="#d5cf66"/><path d="M118 384a86 86 0 0 1 164 0 96 96 0 0 0-164 0Z" fill="#b5b049"/>
-    <g id="pit" role="button" tabindex="0" aria-label="{{Planter le noyau||Plant the pit}}">
-     <circle class="ring" cx="200" cy="400" r="92" fill="transparent" stroke="transparent" stroke-width="5"/>
-     <g class="p"><circle cx="200" cy="398" r="77" fill="url(#gp)"/><path d="M146 380c5-24 22-38 44-42" stroke="#e0a872" stroke-width="9" stroke-linecap="round" fill="none"/></g>
-    </g>
-   </svg>
+   <img src="{{root}}assets/images/avocat-hass-coupe-520.webp" srcset="{{root}}assets/images/avocat-hass-coupe-520.webp 520w, {{root}}assets/images/avocat-hass-coupe-860.webp 860w" sizes="(max-width:760px) min(66vw,290px), 430px" width="860" height="1441" fetchpriority="high" alt="{{Avocat Hass coupé en deux, avec sa tige et ses feuilles||Hass avocado cut in half, with its stem and leaves}}">
+   <button id="pit" type="button" aria-label="{{Planter le noyau||Plant the pit}}"><img class="p" src="{{root}}assets/images/noyau-avocat.webp" width="380" height="380" alt=""></button>
   </div>
  </div>
- <div class="land" aria-hidden="true"><svg viewBox="0 0 1440 360" preserveAspectRatio="none">
-  <path d="M0 150C160 60 300 40 460 120S800 190 960 90s330-50 480 40V360H0Z" fill="light-dark(#d9dd72,#28502a)"/>
-  <path d="M0 220C200 130 380 160 560 210s380 30 540-30 240-20 340 10V360H0Z" fill="light-dark(#9cc653,#346434)"/>
-  <path d="M0 270C240 210 460 250 700 270s500-50 740 0V360H0Z" fill="#569f45"/>
-  <path d="M0 326C300 300 620 336 900 318s400-8 540 4V360H0Z" fill="#7e441d"/>
- </svg></div>
+ <div class="land" aria-hidden="true"><picture><source media="(max-width:640px)" srcset="{{root}}assets/images/collines-verger-avocatiers-mobile.webp"><img src="{{root}}assets/images/collines-verger-avocatiers-1300.webp" srcset="{{root}}assets/images/collines-verger-avocatiers-1300.webp 1300w, {{root}}assets/images/collines-verger-avocatiers-2200.webp 2200w" sizes="100vw" width="2200" height="720" alt=""></picture></div>
  <div class="grove" id="grove" aria-hidden="true"></div>
 </section>
 
@@ -284,7 +270,7 @@ footer img{height:74px;width:auto}
 </div></section>
 
 <section class="band growth"><div class="in">
- <svg id="tree" viewBox="0 0 560 520" role="img" aria-label="{{Avocatier greffé||Grafted avocado tree}}"></svg>
+ <div id="tree" role="img" aria-label="{{Avocatier greffé, du plant en sachet à l'arbre chargé de fruits||Grafted avocado tree, from bagged plant to a tree full of fruit}}"><img src="{{root}}assets/images/paysage-verger.webp" width="1000" height="930" loading="lazy" alt=""><img class="f on" data-m="28" src="{{root}}assets/images/croissance/avocatier-28-mois.webp" width="720" height="669" loading="lazy" alt=""></div>
  <div>
   <h2 data-en="A grafted avocado tree saves you years">Un avocatier greffé vous fait gagner des années</h2>
   <output class="age" id="age" for="month"></output>
@@ -377,22 +363,16 @@ const t=(fr,en)=>S.lang==='fr'?fr:en;
 $('stall').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=b.dataset.n,on=!S.picks.includes(n);S.picks=on?[...S.picks,n]:S.picks.filter(x=>x!==n);b.setAttribute('aria-pressed',on);plan()});
 
 /* growing tree */
-const L=[[0,-1,1],[-.62,-.72,.86],[.62,-.74,.88],[-.95,-.2,.8],[.95,-.22,.8],[0,-.35,1.05],[-.4,.1,.7],[.45,.1,.7]];
+const AGES=[0,4,8,12,15,18,21,24,28,32,36];
+function frame(a){
+ let i=$('tree').querySelector(`[data-m="${a}"]`);
+ if(!i){i=new Image(720,669);i.className='f';i.alt='';i.dataset.m=a;i.src=`{{root}}assets/images/croissance/avocatier-${a}-mois.webp`;$('tree').append(i)}
+ return i;
+}
+new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();AGES.forEach(frame)}},{rootMargin:'300px'}).observe($('tree'));
 function tree(){
- const m=+S.month,g=m/36,H=70+250*g,top=440-H,r=22+88*Math.pow(g,1.15),w=7+17*g,cy=top+r*.5;
- const crown=L.map(([x,y,k],i)=>`<circle cx="${280+x*r}" cy="${cy+y*r*.8}" r="${r*k*.72}" fill="${['#3f8a3a','#4b9640','#357a35','#2f7034','#2a6631','#569f45','#357a35','#2a6631'][i]}"/>`).join('');
- const leaves=[-1,1].map(s=>[0,.33,.66].map((q,i)=>`<path transform="translate(280 ${top+10+q*H*.55}) scale(${s*(.75+g)} ${.75+g}) rotate(${i*9})" d="M0 0C8-26 34-34 58-26 50-4 26 8 0 0Z" fill="${i%2?'#569f45':'#7db646'}"/>`).join('')).join('');
- const n=m<24?0:Math.round((m-24)/12*9)+2;
- const pos=[[-.7,.35],[.65,.4],[0,.5],[-1.1,.1],[1.1,.15],[-.3,-.2],[.35,-.3],[-.75,-.55],[.8,-.5],[0,-.95],[.1,.05]];
- const fr=pos.slice(0,n).map(([x,y])=>`<g transform="translate(${280+x*r-16} ${cy+y*r*.8-4}) scale(.08)"><use href="#pear" fill="#17301a"/><path d="M140 200c-8 60-40 80-50 140" stroke="#8cc152" stroke-width="34" stroke-linecap="round" fill="none"/></g>`).join('');
- const bl=m>=18&&m<27?pos.map(([x,y])=>`<circle cx="${280+x*r*.95}" cy="${cy+y*r*.75}" r="5" fill="#f6e98f"/>`).join(''):'';
- const bag=m<4;
- $('tree').innerHTML=`<circle cx="452" cy="96" r="44" fill="#f6e98f"/><path d="M0 330C120 250 230 290 320 320S480 260 560 290V520H0Z" fill="#9cc653"/><path d="M0 440C180 415 380 455 560 432V520H0Z" fill="#7e441d"/><path d="M0 482C180 462 380 498 560 476V520H0Z" fill="#5c2f12"/>
- <ellipse cx="292" cy="446" rx="${40+r*.8}" ry="9" fill="#5c2f12"/>
- <path d="M${280-w/2} 446C${280-w*.3} ${440-H*.4} ${280-w*.3} ${440-H*.7} 280 ${top}L${280+w*.3} ${440-H*.6} ${280+w/2} 446Z" fill="#6b3714"/>
- ${m<9?leaves:crown}${bl}${fr}
- ${bag?'<path d="M246 392h68l-7 56h-54Z" fill="#22261f"/><path d="M246 392h68l-1 9h-66Z" fill="#6b3714"/><path d="M256 408l3 34" stroke="#5b6157" stroke-width="4" stroke-linecap="round"/>':''}
- <path d="M${280-w*.75} ${bag?384:426}h${w*1.5}" stroke="#f6e98f" stroke-width="6" stroke-linecap="round"/>`;
+ const m=+S.month,on=frame(AGES.filter(a=>a<=m).pop());
+ (on.decode?on.decode().catch(()=>{}):Promise.resolve()).then(()=>{if(on!==frame(AGES.filter(a=>a<=+S.month).pop()))return;$('tree').querySelectorAll('.f').forEach(i=>i.classList.toggle('on',i===on))});
  const y=Math.floor(m/12),k=m%12;
  $('age').textContent=m===0?t('En pépinière','In the nursery'):m<12?t(`${m} mois`,`${m} month${m>1?'s':''}`):t(`${y} an${y>1?'s':''}${k?` et ${k} mois`:''}`,`${y} year${y>1?'s':''}${k?`, ${k} month${k>1?'s':''}`:''}`);
  $('stage').textContent=m<4?t("Le greffon d'une bonne variété est soudé à un porte-greffe vigoureux. Le plant part en sachet, prêt à mettre en terre.","A cutting from a good variety is joined to a vigorous rootstock. The plant leaves in its bag, ready for the ground.")
@@ -413,8 +393,8 @@ function plan(){
  const names=S.picks.join(', ');
  $('list').textContent=names?t('Votre liste : ','Your list: ')+names:t('Votre liste est vide : choisissez vos plants plus haut, ou demandez-nous conseil.','Your list is empty: pick plants above, or ask us for advice.');
  const step=S.gap*8.4,c=Math.floor(600/step),r=Math.floor(340/step),ox=(600-(c-1)*step)/2,oy=(340-(r-1)*step)/2;let k=0,s='';
- for(let y=0;y<r;y++)s+=`<path d="M0 ${oy+y*step+step/2}H600" stroke="#7e441d" stroke-width="5"/>`;
- for(let y=0;y<r;y++)for(let x=0;x<c&&k<n;x++,k++){const X=ox+x*step,Y=oy+y*step;s+=`<ellipse cx="${X+6}" cy="${Y+7}" rx="20" ry="19" fill="#5c2f12"/><circle cx="${X}" cy="${Y}" r="20" fill="#3f8a3a"/><circle cx="${X-5}" cy="${Y-5}" r="12" fill="#7db646"/>`}
+ for(let y=0;y<r;y++)s+=`<path d="M0 ${oy+y*step+step/2}H600" stroke="#4a240e" stroke-opacity=".55" stroke-width="7"/><path d="M0 ${oy+y*step+step/2+5}H600" stroke="#c07a45" stroke-opacity=".5" stroke-width="3"/>`;
+ for(let y=0;y<r;y++)for(let x=0;x<c&&k<n;x++,k++){const X=ox+x*step,Y=oy+y*step;s+=`<ellipse cx="${X+7}" cy="${Y+8}" rx="25" ry="24" fill="#2a1306" opacity=".55"/><image href="{{root}}assets/images/avocatier-vu-du-ciel.webp" x="${X-27}" y="${Y-26}" width="54" height="52" transform="rotate(${k*47%60-30} ${X} ${Y})"/>`}
  $('rows').innerHTML=s;
  const u=S.unit===1?'m²':'ha';
  const msg=t(`Bonjour Avocam, j'ai un projet de verger.\nSurface : ${S.area||0} ${u}\nÉcart : ${S.gap} × ${S.gap} m, soit environ ${n} plants\nPlants : ${names||'à conseiller'}`,`Hello Avocam, I have an orchard project.\nArea: ${S.area||0} ${u}\nSpacing: ${S.gap} × ${S.gap} m, about ${n} plants\nPlants: ${names||'please advise'}`);
@@ -430,12 +410,11 @@ function tip(){$('tip').textContent=!planted?t('Psst : touchez le noyau.','Psst:
 function sow(){
  if(busy||planted>=spots.length)return;busy=true;$('pit').classList.add('out');
  const x=spots[planted],z=.75+(planted*37%50)/100;
- $('grove').insertAdjacentHTML('beforeend',`<svg viewBox="0 0 84 100" style="left:calc(${x}% - 42px);width:${84*z}px"><use href="#sapling"/></svg>`);
+ $('grove').insertAdjacentHTML('beforeend',`<img src="{{root}}assets/images/jeune-avocatier.webp" alt="" style="left:calc(${x}% - 42px);width:${84*z}px">`);
  planted++;tip();
  setTimeout(()=>{$('pit').classList.replace('out','back');setTimeout(()=>{$('pit').classList.remove('back');busy=false},calm?0:500)},calm?0:950);
 }
 $('pit').addEventListener('click',sow);
-$('pit').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sow()}});
 
 /* menu */
 const menu=o=>{$('nav').classList.toggle('open',o);$('menu').setAttribute('aria-expanded',o)};

@@ -63,7 +63,7 @@ function tiles(L){
   const btn=`<button type="button" data-n="${p[L]}" aria-pressed="false" aria-label="${t('Ajouter à ma liste : ','Add to my list: ')}${p[L]}"></button>`;
   return p.photo
    ?`\n  <article class="tile big hass" style="--c:${p.c}"><img src="${I}-480.webp" srcset="${I}-480.webp 480w, ${I}-720.webp 720w" sizes="(max-width:640px) 92vw, 300px" width="720" height="702" loading="lazy" alt="${t("Avocats Hass sur l'arbre, peau verte et rugueuse",'Hass avocados on the tree, with green pebbled skin')}"><div>${title}${text}</div>${btn}</article>`
-   :`\n  <article class="tile${p.big?' big':''}" style="--c:${p.c}"><svg class="pic" viewBox="0 0 120 120" aria-hidden="true">${p.s}</svg>${title}${text}${btn}</article>`}).join('')+'\n ';
+   :`\n  <article class="tile${p.big?' big':''}" style="--c:${p.c}"><img class="pic" src="${T[L].root}assets/images/${p.img}-560.webp" width="560" height="${p.big?560:448}" loading="lazy" alt="${p.alt[L]}">${title}${text}${btn}</article>`}).join('')+'\n ';
 }
 for(const L of['fr','en']){
  const c=T[L],v={...c,site,lang:L,curfr:L==='fr'?' aria-current="page"':'',curen:L==='en'?' aria-current="page"':'',
@@ -81,7 +81,7 @@ for(const L of['fr','en']){
  writeFileSync(new URL(L==='fr'?'index.html':'en/index.html',out),h);
 }
 const alt=`<xhtml:link rel="alternate" hreflang="fr" href="${site}/"/><xhtml:link rel="alternate" hreflang="en" href="${site}/en/"/><xhtml:link rel="alternate" hreflang="x-default" href="${site}/"/>`;
-const imgs=['avocats-hass-sur-arbre-720','pepiniere-avocatiers-bafou-900','ludovic-zebaze-culture-avocat-1280','travail-pepiniere-avocam-540','sacs-avocats-recolte-540'].map(i=>`<image:image><image:loc>${site}/assets/images/${i}.webp</image:loc></image:image>`).join('');
+const imgs=[...plants.filter(p=>p.img).map(p=>p.img+'-560'),'avocat-hass-coupe-860','avocats-hass-sur-arbre-720','pepiniere-avocatiers-bafou-900','ludovic-zebaze-culture-avocat-1280','travail-pepiniere-avocam-540','sacs-avocats-recolte-540'].map(i=>`<image:image><image:loc>${site}/assets/images/${i}.webp</image:loc></image:image>`).join('');
 writeFileSync(new URL('sitemap.xml',out),`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${['/','/en/'].map(u=>`<url><loc>${site}${u}</loc><lastmod>${today}</lastmod>${alt}${imgs}</url>`).join('\n')}
