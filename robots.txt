@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://avocam.alexabena.space/sitemap.xml
